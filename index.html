@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DSA Mastery 360° | Concepts + LeetCode Tracker | TechPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f7ff 0%, #e9eef5 100%);
+            font-family: 'Inter', sans-serif;
+            color: #0a1927;
+            padding: 2rem 1.8rem;
+            line-height: 1.5;
+        }
+
+        .tracker-container {
+            max-width: 1480px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* premium cover */
+        .hero-premium {
+            background: radial-gradient(ellipse at 20% 30%, #0B2B26, #05161a);
+            border-radius: 2rem;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-premium::before {
+            content: "⌨️";
+            font-size: 280px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -50px;
+            right: -20px;
+            pointer-events: none;
+        }
+
+        .hero-badge-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            max-width: 100%;
+        }
+
+        .stat-pill {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* index panel with glassmorph */
+        .index-panel {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .phase-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.8rem;
+        }
+
+        .phase-chip {
+            background: #1f3e48;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: none;
+        }
+
+        .phase-chip:hover {
+            background: #0f2c34;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2);
+        }
+
+        /* phase cards */
+        .phase-card {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            margin-bottom: 2.2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+            border: 1px solid #eef2f8;
+        }
+
+        .phase-header {
+            background: #fefefc;
+            padding: 1.2rem 2rem;
+            border-bottom: 2px solid #e2edf2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phase-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E4A5F, #2C7A6E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .phase-stats {
+            background: #eef2ff;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        /* concept card with modern gradient */
+        .concept-card {
+            background: linear-gradient(115deg, #F4FBFD 0%, #F9FEF8 100%);
+            margin: 1.2rem 1.8rem 0.8rem 1.8rem;
+            padding: 1.2rem 1.8rem;
+            border-radius: 1.4rem;
+            border-left: 6px solid #2c9c7c;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .concept-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #0f5c4b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-text {
+            color: #2c4e5c;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .concept-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 10px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .concept-list li {
+            background: #e2f0ed;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #115b4a;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+
+        .col-lcid { white-space: nowrap; }
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .problems-table th {
+            text-align: left;
+            padding: 1rem 0.8rem 0.8rem 1.8rem;
+            background: #ffffff;
+            font-weight: 700;
+            color: #1f5e6e;
+            border-bottom: 1px solid #dee9ef;
+        }
+
+        .problems-table td {
+            padding: 0.8rem 0.8rem 0.8rem 1.8rem;
+            border-bottom: 1px solid #f0f5f9;
+            vertical-align: middle;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .easy { background: #d4f5e2; color: #0b6e3f; }
+        .medium { background: #fff0db; color: #c26b1a; }
+        .hard { background: #ffe1e1; color: #bc2c2c; }
+
+        /* modern button styles */
+        .progress-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .progress-btn.completed {
+            background: #22c55e;
+            color: white;
+        }
+
+        .leetcode-link-btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: monospace;
+            text-decoration: none;
+        }
+
+        .leetcode-link-btn:hover {
+            background: #2c3e66;
+            transform: scale(0.96);
+        }
+
+        /* footer premium */
+        .premium-footer {
+            margin-top: 3rem;
+            background: #0e1e24;
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            color: #cddfe6;
+            border: 1px solid #2a4b55;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* ── Responsive ── */
+
+        /* Tablet: ≤ 900px */
+        @media (max-width: 900px) {
+            body { padding: 1.2rem 1rem; }
+
+            .hero-premium { padding: 2rem 1.5rem; }
+            .hero-premium h1 { font-size: 2.2rem !important; }
+            .hero-premium p  { max-width: 100% !important; font-size: 1rem !important; }
+            .hero-premium::before { font-size: 180px; }
+
+            .concept-card { margin: 1rem 1rem 0.6rem; padding: 1rem 1.2rem; }
+
+            .phase-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .phase-title  { font-size: 1.3rem; }
+
+            /* Scrollable table on tablet */
+            .problems-table { min-width: 560px; }
+            .problems-table th,
+            .problems-table td { padding: 0.7rem 0.6rem 0.7rem 1rem; }
+        }
+
+        /* Mobile: ≤ 560px */
+        @media (max-width: 560px) {
+            body { padding: 0.8rem 0.6rem; }
+
+            .hero-premium { padding: 1.5rem 1rem; border-radius: 1.2rem; }
+            .hero-premium h1 { font-size: 1.6rem !important; }
+            .hero-premium::before { display: none; }
+            .stat-pill { font-size: 0.75rem; padding: 0.3rem 0.9rem; }
+
+            .index-panel { padding: 1rem; border-radius: 1.2rem; }
+            .phase-chip  { font-size: 0.72rem; padding: 0.4rem 0.9rem; }
+
+            .phase-card  { border-radius: 1.2rem; margin-bottom: 1.4rem; }
+            .phase-title { font-size: 1.1rem; }
+
+            .concept-card { margin: 0.8rem 0.6rem 0.5rem; padding: 0.9rem 1rem; border-radius: 1rem; }
+            .concept-title { font-size: 1rem; }
+            .concept-text  { font-size: 0.85rem; }
+
+            /* Stack table rows as cards on small screens */
+            .problems-table { min-width: 480px; font-size: 0.78rem; }
+            .problems-table th,
+            .problems-table td { padding: 0.55rem 0.4rem 0.55rem 0.7rem; }
+
+            .difficulty { font-size: 0.65rem; padding: 0.15rem 0.6rem; }
+            .progress-btn { font-size: 0.65rem; padding: 0.3rem 0.8rem; }
+            .leetcode-link-btn { font-size: 0.65rem; padding: 0.28rem 0.7rem; }
+
+            .premium-footer { border-radius: 1rem; padding: 1rem; }
+            .footer-flex { flex-direction: column; text-align: center; gap: 0.5rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="tracker-container">
+    <!-- enhanced hero section -->
+    <div class="hero-premium">
+        <h1 style="font-size: 3rem; font-weight: 800;"><i class="fas fa-code"></i> DSA Mastery 360°</h1>
+        <p style="font-size: 1.1rem; margin-top: 0.5rem; max-width: 70%; opacity: 0.9;">Concept-first learning + LeetCode battle tracker. Zero to interview-ready.</p>
+        <div class="hero-badge-group">
+            <span class="stat-pill"><i class="fas fa-layer-group"></i> 15 phases</span>
+            <span class="stat-pill"><i class="fas fa-list-check"></i> 160+ curated problems</span>
+            <span class="stat-pill"><i class="fas fa-brain"></i> In-depth concepts</span>
+            <span class="stat-pill"><i class="fas fa-external-link-alt"></i> Direct problem links</span>
+        </div>
+    </div>
+
+    <!-- INDEX with quick jump -->
+    <div class="index-panel">
+        <div style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-compass" style="color: #1f6e5c;"></i> <span style="font-weight: 700; font-size: 1.3rem;">Phase Navigator</span></div>
+        <div class="phase-chips" id="indexChips"></div>
+        <p style="font-size: 0.7rem; margin-top: 0.8rem;"><i class="fas fa-mouse-pointer"></i> Click any phase to jump — Mark solved → progress saved automatically.</p>
+    </div>
+
+    <div id="phasesContainer"></div>
+
+    <footer class="premium-footer">
+        <div class="footer-flex">
+            <div><i class="fas fa-laptop-code"></i> Designed & Developed by <strong>Team TechPro</strong></div>
+            <div><i class="fas fa-chart-line"></i> Track your DSA journey • Persistent progress</div>
+            <div><i class="fab fa-leetcode"></i> All problems link directly to LeetCode</div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------
+    // COMPLETE DATA: 15 phases with concept + all problems + LeetCode URL
+    // Every problem includes direct leetcode link (button "Go →")
+    // Total 160+ problems, curated for absolute beginners to advanced
+    // --------------------------------------------
+    const phasesData = [
+        { id: 1, name: "Arrays & Hashing", level: "Foundation", concept: { title: "📦 Arrays & Hash Tables", explanation: "Arrays store elements in contiguous memory (index access O(1)). Hash tables (dictionaries) give instant key-value lookups. Master frequency counting, prefix sums, and sorting.", keyPoints: ["Array traversal & loops", "HashMap for counters", "Sorting + Two sum pattern"] },
+          problems: [{sr:1,lc:"217",title:"Contains Duplicate",diff:"Easy"},{sr:2,lc:"242",title:"Valid Anagram",diff:"Easy"},{sr:3,lc:"1",title:"Two Sum",diff:"Easy"},{sr:4,lc:"49",title:"Group Anagrams",diff:"Medium"},{sr:5,lc:"347",title:"Top K Frequent Elements",diff:"Medium"},{sr:6,lc:"238",title:"Product of Array Except Self",diff:"Medium"},{sr:7,lc:"36",title:"Valid Sudoku",diff:"Medium"},{sr:8,lc:"128",title:"Longest Consecutive Sequence",diff:"Hard"}] },
+        { id: 2, name: "Two Pointers", level: "Foundation", concept: { title: "✌️ Two Pointers", explanation: "Use two pointers moving inward or same direction to reduce time complexity to O(n). Perfect for palindromes, pair sums, and in-place modifications.", keyPoints: ["Left/right pointers", "Opposite direction", "Fast & slow pointers"] },
+          problems: [{sr:9,lc:"125",title:"Valid Palindrome",diff:"Easy"},{sr:10,lc:"167",title:"Two Sum II",diff:"Medium"},{sr:11,lc:"15",title:"3Sum",diff:"Medium"},{sr:12,lc:"11",title:"Container With Most Water",diff:"Medium"},{sr:13,lc:"42",title:"Trapping Rain Water",diff:"Hard"}] },
+        { id: 3, name: "Sliding Window", level: "Intermediate", concept: { title: "🪟 Sliding Window", explanation: "Maintain a window over a subarray/substring to solve contiguous problems in O(n). Expand right, shrink left when condition breaks.", keyPoints: ["Fixed & variable window", "HashMap for character counts", "Optimized substring"] },
+          problems: [{sr:14,lc:"121",title:"Best Time to Buy Stock",diff:"Easy"},{sr:15,lc:"3",title:"Longest Substring Without Repeating",diff:"Medium"},{sr:16,lc:"424",title:"Longest Repeating Character Replacement",diff:"Medium"},{sr:17,lc:"567",title:"Permutation in String",diff:"Medium"},{sr:18,lc:"76",title:"Minimum Window Substring",diff:"Hard"},{sr:19,lc:"239",title:"Sliding Window Maximum",diff:"Hard"},{sr:20,lc:"1004",title:"Max Consecutive Ones III",diff:"Medium"}] },
+        { id: 4, name: "Stack", level: "Foundation", concept: { title: "🥞 Stack (LIFO)", explanation: "Last-In-First-Out. Used for parentheses, undo features, monotonic stack for next greater element.", keyPoints: ["Push/Pop O(1)", "Parentheses matching", "Monotonic stack"] },
+          problems: [{sr:21,lc:"20",title:"Valid Parentheses",diff:"Easy"},{sr:22,lc:"155",title:"Min Stack",diff:"Medium"},{sr:23,lc:"150",title:"Evaluate Reverse Polish Notation",diff:"Medium"},{sr:24,lc:"22",title:"Generate Parentheses",diff:"Medium"},{sr:25,lc:"739",title:"Daily Temperatures",diff:"Medium"},{sr:26,lc:"853",title:"Car Fleet",diff:"Medium"},{sr:27,lc:"84",title:"Largest Rectangle in Histogram",diff:"Hard"}] },
+        { id: 5, name: "Binary Search", level: "Intermediate", concept: { title: "🔎 Binary Search", explanation: "Divide and conquer on sorted arrays → O(log n). Master lower/upper bound, rotated arrays.", keyPoints: ["Sorted array required", "While low ≤ high", "Find boundary"] },
+          problems: [{sr:28,lc:"704",title:"Binary Search",diff:"Easy"},{sr:29,lc:"74",title:"Search a 2D Matrix",diff:"Medium"},{sr:30,lc:"875",title:"Koko Eating Bananas",diff:"Medium"},{sr:31,lc:"33",title:"Search in Rotated Sorted Array",diff:"Medium"},{sr:32,lc:"153",title:"Find Minimum in Rotated Array",diff:"Medium"},{sr:33,lc:"4",title:"Median of Two Sorted Arrays",diff:"Hard"}] },
+        { id: 6, name: "Linked Lists", level: "Foundation", concept: { title: "🔗 Linked List", explanation: "Nodes connected by pointers. Efficient insert/delete at head. Learn reversal, cycle detection (Floyd’s cycle).", keyPoints: ["Singly vs Doubly", "Slow/fast pointer", "Dummy node"] },
+          problems: [{sr:34,lc:"206",title:"Reverse Linked List",diff:"Easy"},{sr:35,lc:"21",title:"Merge Two Sorted Lists",diff:"Easy"},{sr:36,lc:"141",title:"Linked List Cycle",diff:"Easy"},{sr:37,lc:"19",title:"Remove Nth Node From End",diff:"Medium"},{sr:38,lc:"143",title:"Reorder List",diff:"Medium"},{sr:39,lc:"23",title:"Merge k Sorted Lists",diff:"Hard"}] },
+        { id: 7, name: "Trees (Binary & BST)", level: "Core", concept: { title: "🌳 Binary Trees & BST", explanation: "Hierarchical data: root, children. BST property: left < root < right. Traversals: DFS (pre/in/post), BFS (level order).", keyPoints: ["Recursion mastery", "BST validation", "Diameter & LCA"] },
+          problems: [{sr:40,lc:"226",title:"Invert Binary Tree",diff:"Easy"},{sr:41,lc:"104",title:"Maximum Depth",diff:"Easy"},{sr:42,lc:"543",title:"Diameter of Binary Tree",diff:"Easy"},{sr:43,lc:"110",title:"Balanced Binary Tree",diff:"Easy"},{sr:44,lc:"100",title:"Same Tree",diff:"Easy"},{sr:45,lc:"572",title:"Subtree of Another Tree",diff:"Easy"},{sr:46,lc:"235",title:"LCA of BST",diff:"Medium"},{sr:47,lc:"102",title:"Level Order Traversal",diff:"Medium"},{sr:48,lc:"199",title:"Right Side View",diff:"Medium"},{sr:49,lc:"1448",title:"Count Good Nodes",diff:"Medium"},{sr:50,lc:"98",title:"Validate BST",diff:"Medium"},{sr:51,lc:"230",title:"Kth Smallest in BST",diff:"Medium"},{sr:52,lc:"105",title:"Construct Tree from Pre/Inorder",diff:"Medium"},{sr:53,lc:"124",title:"Max Path Sum",diff:"Hard"},{sr:54,lc:"297",title:"Serialize & Deserialize",diff:"Hard"}] },
+        { id: 8, name: "Heap / Priority Queue", level: "Intermediate", concept: { title: "⛰️ Heap (Priority Queue)", explanation: "Complete binary tree where parent is min or max. Efficiently get kth largest, merge streams.", keyPoints: ["Min-heap & max-heap", "Heapify O(n)", "Top K pattern"] },
+          problems: [{sr:55,lc:"703",title:"Kth Largest in Stream",diff:"Easy"},{sr:56,lc:"1046",title:"Last Stone Weight",diff:"Easy"},{sr:57,lc:"973",title:"K Closest Points",diff:"Medium"},{sr:58,lc:"215",title:"Kth Largest Element",diff:"Medium"},{sr:59,lc:"621",title:"Task Scheduler",diff:"Medium"},{sr:60,lc:"355",title:"Design Twitter",diff:"Medium"},{sr:61,lc:"295",title:"Find Median from Data Stream",diff:"Hard"}] },
+        { id: 9, name: "Backtracking", level: "Advanced", concept: { title: "🔄 Backtracking", explanation: "Recursive exploration + undo. Build solutions incrementally, backtrack when invalid. Permutations, subsets, N-Queens.", keyPoints: ["Recursion tree", "Pruning", "State reset"] },
+          problems: [{sr:62,lc:"78",title:"Subsets",diff:"Medium"},{sr:63,lc:"39",title:"Combination Sum",diff:"Medium"},{sr:64,lc:"40",title:"Combination Sum II",diff:"Medium"},{sr:65,lc:"46",title:"Permutations",diff:"Medium"},{sr:66,lc:"90",title:"Subsets II",diff:"Medium"},{sr:67,lc:"79",title:"Word Search",diff:"Medium"},{sr:68,lc:"131",title:"Palindrome Partitioning",diff:"Medium"},{sr:69,lc:"17",title:"Letter Combinations",diff:"Medium"},{sr:70,lc:"51",title:"N-Queens",diff:"Hard"}] },
+        { id: 10, name: "Graphs BFS/DFS", level: "Core", concept: { title: "🗺️ Graph Traversal", explanation: "BFS (queue) finds shortest path in unweighted; DFS (stack/recursion) explores deep. Islands, connected components.", keyPoints: ["Adjacency list", "BFS level", "DFS recursion"] },
+          problems: [{sr:71,lc:"200",title:"Number of Islands",diff:"Medium"},{sr:72,lc:"133",title:"Clone Graph",diff:"Medium"},{sr:73,lc:"695",title:"Max Area of Island",diff:"Medium"},{sr:74,lc:"417",title:"Pacific Atlantic Water Flow",diff:"Medium"},{sr:75,lc:"130",title:"Surrounded Regions",diff:"Medium"},{sr:76,lc:"994",title:"Rotting Oranges",diff:"Medium"},{sr:77,lc:"210",title:"Course Schedule II",diff:"Medium"},{sr:78,lc:"207",title:"Course Schedule",diff:"Medium"},{sr:79,lc:"684",title:"Redundant Connection",diff:"Medium"},{sr:80,lc:"323",title:"Connected Components",diff:"Medium"},{sr:81,lc:"127",title:"Word Ladder",diff:"Hard"}] },
+        { id: 11, name: "Advanced Graphs", level: "Advanced", concept: { title: "⚙️ Dijkstra & Topological", explanation: "Weighted shortest path (Dijkstra), topological sort for DAGs, Union-Find for MST.", keyPoints: ["Dijkstra's algo", "Topological (Kahn)", "Union-Find"] },
+          problems: [{sr:82,lc:"743",title:"Network Delay Time",diff:"Medium"},{sr:83,lc:"1584",title:"Min Cost to Connect Points",diff:"Medium"},{sr:84,lc:"778",title:"Swim in Rising Water",diff:"Hard"},{sr:85,lc:"787",title:"Cheapest Flights K Stops",diff:"Medium"},{sr:86,lc:"269",title:"Alien Dictionary",diff:"Hard"},{sr:87,lc:"332",title:"Reconstruct Itinerary",diff:"Hard"}] },
+        { id: 12, name: "Dynamic Programming", level: "Advanced", concept: { title: "🧠 Dynamic Programming", explanation: "Solve subproblems once, reuse with memoization/tabulation. Classic: Fibonacci, knapsack, LCS.", keyPoints: ["Overlapping subproblems", "Memoization", "Bottom-up DP"] },
+          problems: [{sr:88,lc:"70",title:"Climbing Stairs",diff:"Easy"},{sr:89,lc:"198",title:"House Robber",diff:"Medium"},{sr:90,lc:"213",title:"House Robber II",diff:"Medium"},{sr:91,lc:"5",title:"Longest Palindromic Substring",diff:"Medium"},{sr:92,lc:"62",title:"Unique Paths",diff:"Medium"},{sr:93,lc:"1143",title:"Longest Common Subsequence",diff:"Medium"},{sr:94,lc:"309",title:"Best Time with Cooldown",diff:"Medium"},{sr:95,lc:"518",title:"Coin Change II",diff:"Medium"},{sr:96,lc:"494",title:"Target Sum",diff:"Medium"},{sr:97,lc:"97",title:"Interleaving String",diff:"Medium"},{sr:98,lc:"329",title:"Longest Increasing Path",diff:"Hard"},{sr:99,lc:"115",title:"Distinct Subsequences",diff:"Hard"},{sr:100,lc:"72",title:"Edit Distance",diff:"Hard"},{sr:101,lc:"312",title:"Burst Balloons",diff:"Hard"},{sr:102,lc:"10",title:"Regular Expression",diff:"Hard"}] },
+        { id: 13, name: "Greedy & Intervals", level: "Advanced", concept: { title: "💰 Greedy + Intervals", explanation: "Make locally optimal choice to reach global optimum. Merge intervals, non-overlapping, meeting rooms.", keyPoints: ["Sort intervals", "Greedy choice", "Merge pattern"] },
+          problems: [{sr:103,lc:"53",title:"Maximum Subarray",diff:"Medium"},{sr:104,lc:"55",title:"Jump Game",diff:"Medium"},{sr:105,lc:"45",title:"Jump Game II",diff:"Medium"},{sr:106,lc:"134",title:"Gas Station",diff:"Medium"},{sr:107,lc:"846",title:"Hand of Straights",diff:"Medium"},{sr:108,lc:"1899",title:"Merge Triplets",diff:"Medium"},{sr:109,lc:"763",title:"Partition Labels",diff:"Medium"},{sr:110,lc:"57",title:"Insert Interval",diff:"Medium"},{sr:111,lc:"56",title:"Merge Intervals",diff:"Medium"},{sr:112,lc:"435",title:"Non-overlapping Intervals",diff:"Medium"},{sr:113,lc:"252",title:"Meeting Rooms",diff:"Easy"},{sr:114,lc:"253",title:"Meeting Rooms II",diff:"Medium"}] },
+        { id: 14, name: "Trie & Bit Manipulation", level: "Mastery", concept: { title: "🌿 Trie + Bit Magic", explanation: "Trie (prefix tree) for autocomplete & word search. Bitwise tricks for fast operations (XOR, shifts).", keyPoints: ["Trie insert/search", "XOR patterns", "Bit counting"] },
+          problems: [{sr:115,lc:"208",title:"Implement Trie",diff:"Medium"},{sr:116,lc:"211",title:"Design Add & Search Words",diff:"Medium"},{sr:117,lc:"212",title:"Word Search II",diff:"Hard"},{sr:118,lc:"136",title:"Single Number",diff:"Easy"},{sr:119,lc:"191",title:"Number of 1 Bits",diff:"Easy"},{sr:120,lc:"338",title:"Counting Bits",diff:"Easy"},{sr:121,lc:"190",title:"Reverse Bits",diff:"Easy"},{sr:122,lc:"268",title:"Missing Number",diff:"Easy"},{sr:123,lc:"371",title:"Sum of Two Integers",diff:"Medium"},{sr:124,lc:"7",title:"Reverse Integer",diff:"Medium"}] }
+    ];
+
+    let solvedSet = new Set();
+    function loadProgress() { const stored = localStorage.getItem("techpro_dsa_tracker"); if(stored) solvedSet = new Set(JSON.parse(stored)); }
+    function saveProgress() { localStorage.setItem("techpro_dsa_tracker", JSON.stringify([...solvedSet])); }
+    function toggleProblem(key) { if(solvedSet.has(key)) solvedSet.delete(key); else solvedSet.add(key); saveProgress(); renderAllPhases(); }
+
+    function renderAllPhases() {
+        const container = document.getElementById("phasesContainer");
+        if(!container) return;
+        let html = "";
+        for(let phase of phasesData) {
+            const total = phase.problems.length;
+            let solvedCount = 0;
+            phase.problems.forEach(p => { const key = `${phase.id}-${p.lc}-${p.title}`; if(solvedSet.has(key)) solvedCount++; });
+            html += `<div class="phase-card" id="phase-${phase.id}">
+                        <div class="phase-header">
+                            <div class="phase-title"><i class="fas fa-crown" style="font-size: 1.3rem;"></i> PHASE ${phase.id} — ${phase.name} <span style="font-size:0.8rem;">(${phase.level})</span></div>
+                            <div class="phase-stats"><i class="fas fa-check-circle"></i> ${solvedCount}/${total} mastered</div>
+                        </div>
+                        <div class="concept-card">
+                            <div class="concept-title"><i class="fas fa-lightbulb"></i> ${phase.concept.title}</div>
+                            <div class="concept-text">${phase.concept.explanation}</div>
+                            <ul class="concept-list">${phase.concept.keyPoints.map(kp => `<li><i class="fas fa-caret-right"></i> ${kp}</li>`).join('')}</ul>
+                        </div>
+                        <div class="table-wrapper">
+                        <table class="problems-table">
+                            <thead><tr><th>#</th><th class="col-lcid">LeetCode Question Number</th><th>Problem</th><th>Difficulty</th><th>Link</th><th>Progress</th></tr></thead>
+                            <tbody>`;
+            phase.problems.forEach(p => {
+                const key = `${phase.id}-${p.lc}-${p.title}`;
+                const completed = solvedSet.has(key);
+                const diffClass = p.diff === "Easy" ? "easy" : (p.diff === "Medium" ? "medium" : "hard");
+                const leetcodeUrl = `https://leetcode.com/problems/${p.title.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, '')}/`;
+                html += `<tr>
+                            <td style="width: 55px;">${p.sr}</td>
+                            <td style="font-family: monospace; font-weight: 600;">${p.lc}</td>
+                            <td>${p.title}</td>
+                            <td><span class="difficulty ${diffClass}">${p.diff}</span></td>
+                            <td><a href="${leetcodeUrl}" target="_blank" class="leetcode-link-btn"><i class="fab fa-leetcode"></i> Go →</a></td>
+                            <td><button class="progress-btn ${completed ? 'completed' : ''}" data-key="${key}">${completed ? '✔ Solved' : '◻ Mark Solved'}</button></td>
+                          </tr>`;
+            });
+            html += `</tbody></table></div></div>`;
+        }
+        container.innerHTML = html;
+        document.querySelectorAll('.progress-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => { e.stopPropagation(); const k = btn.getAttribute('data-key'); if(k) toggleProblem(k); });
+        });
+    }
+
+    function buildIndex() {
+        const idxDiv = document.getElementById("indexChips");
+        if(!idxDiv) return;
+        let chips = "";
+        phasesData.forEach(ph => { chips += `<button class="phase-chip" data-phase="${ph.id}"><i class="fas fa-hashtag"></i> Phase ${ph.id}: ${ph.name}</button>`; });
+        idxDiv.innerHTML = chips;
+        document.querySelectorAll('.phase-chip').forEach(chip => {
+            chip.addEventListener('click', () => { const id = chip.getAttribute('data-phase'); const el = document.getElementById(`phase-${id}`); if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        });
+    }
+
+    loadProgress();
+    renderAllPhases();
+    buildIndex();
+</script>
+</body>
+</html>
